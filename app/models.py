@@ -66,7 +66,13 @@ class DonorHistory(Base): # model untuk tabel
     pendonor_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     tanggal_donor = Column(DateTime, nullable=False)
     lokasi = Column(String(200), default="RS Sentra Medika Minahasa Utara")
-    status = Column(Enum(DonorStatus), default=DonorStatus.MASA_TUNGGU)
+    status = Column(
+        Enum(
+            DonorStatus,
+            name="donorstatus",
+            values_callable=lambda x: [e.value for e in x]  # <-- IMPORTANT
+        )
+    )
     catatan = Column(Text, nullable=True)
     reminder_sent = Column(Integer, default=0)
     # Relationships to user table
